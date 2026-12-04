@@ -1,6 +1,7 @@
 // Specification file for the InvItem class
 #ifndef INVITEM_H
 #define INVITEM_H
+#include <iostream>
 #include <string>
 using namespace std;
 
@@ -32,7 +33,7 @@ public:
 	long getSerialNum() const
 		{ return serialNum; }
 
-	string getManufactDate()
+	string getManufactDate() const
 		{ return manufactDate; }
 
 	int getLotNum() const
