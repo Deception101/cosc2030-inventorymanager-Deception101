@@ -128,6 +128,27 @@ void InvTree<T>::makeDeletion(TreeNode *&nodePtr)
 template <class T>
 void InvTree<T>::displayInOrder(TreeNode *nodePtr) const
 {
-   //TODO
+   if (nodePtr)
+   {
+      displayInOrder(nodePtr->left);      // Left subtree
+      cout << nodePtr->value << endl;     // This node
+      displayInOrder(nodePtr->right);     // Right subtree
+   }
 }
-#endif
+
+template <class T>
+bool InvTree<T>::searchNode(T item)
+{
+   TreeNode *nodePtr = root;
+
+   while (nodePtr)
+   {
+      if (nodePtr->value == item)
+         return true;                     
+      else if (item < nodePtr->value)
+         nodePtr = nodePtr->left;         
+      else
+         nodePtr = nodePtr->right;        
+   }
+   return false;                          
+}
