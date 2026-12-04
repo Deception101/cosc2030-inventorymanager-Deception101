@@ -69,9 +69,48 @@ void InvTree<T>::insertNode(T item)
 }
 template <class T>
 void InvTree<T>::destroySubTree(TreeNode *nodePtr)
+template <class T>
+void InvTree<T>::destroySubTree(TreeNode *nodePtr)
 {
-   //TODO
+   if (nodePtr)
+   {
+      destroySubTree(nodePtr->left);      // Free children first,
+      destroySubTree(nodePtr->right);
+      delete nodePtr;                     // then the node itself
+   }
 }
+
+template <class T>
+void InvTree<T>::makeDeletion(TreeNode *&nodePtr)
+{
+   TreeNode *tempNodePtr = nullptr; 
+
+   if (nodePtr == nullptr)
+      cout << "Cannot delete empty node.\n";
+   else if (nodePtr->right == nullptr)    
+   {
+      tempNodePtr = nodePtr;
+      nodePtr = nodePtr->left;            
+      delete tempNodePtr;
+   }
+   else if (nodePtr->left == nullptr)     
+   {
+      tempNodePtr = nodePtr;
+      nodePtr = nodePtr->right;           
+      delete tempNodePtr;
+   }
+   else                             
+   {
+      tempNodePtr = nodePtr->right;
+      while (tempNodePtr->left)
+         tempNodePtr = tempNodePtr->left;
+
+      tempNodePtr->left = nodePtr->left;
+
+      tempNodePtr = nodePtr;
+      nodePtr = nodePtr->right;
+      delete tempNodePtr;
+
    
 //***************************************************
 // searchNode determines if a value is present in   *
