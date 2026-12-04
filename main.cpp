@@ -6,6 +6,7 @@
 #include "InvItem.h"
 #include "InvStack.h"
 #include "InvQue.h"
+#include "InvTree.h"
 
 using namespace std;
 
@@ -27,6 +28,64 @@ void displayInventory(const Container &inventory)
 
 	if (count == 0)
 		cout << "The inventory is empty.\n";
+}
+
+void runTreeMenu(InvTree<InventoryItem> &tree)
+{
+	int choice;				
+	long serial;			
+	string mDate;			
+
+	do
+	{
+		cout << "\n------ Inventory Menu --------\n\n";
+		cout << "1.  Enter a part into the inventory.\n";
+		cout << "2.  Remove a part from the inventory.\n";
+		cout << "3.  Display all parts in order.\n";
+		cout << "4.  Quit.\n\n";
+		cout << "Please make a choice (1, 2, 3, or 4):  ";
+		cin >> choice;
+
+		while (choice < 1 || choice > 4)
+		{
+			cout << "Please enter 1, 2, 3, or 4: ";
+			cin >> choice;
+		}
+
+		switch (choice)
+		{
+		case 1:
+			cout << "\nYou have chosen to add an item to the inventory.\n";
+			cout << "Enter the item's serial number: ";
+			cin >> serial;
+			cout << "Enter the item's manufacture date: ";
+			cin >> mDate;
+			{
+				InventoryItem newItem(serial, mDate, 0);
+			
+				if (tree.searchNode(newItem))
+					cout << "An item with serial number " << serial
+						 << " is already in the inventory.\n";
+				else
+					tree.insertNode(newItem);
+			}
+			break;
+
+		case 2:
+			
+			cout << "\nRemoving parts is not available yet.\n";
+			break;
+
+		case 3:
+			cout << "\nDisplaying all items in order:\n";
+			tree.displayInOrder();
+			break;
+
+		case 4:
+			cout << "\nGoodbye!\n\n";
+			break;
+		}
+	} while (choice != 4);
 }
 
 int main()

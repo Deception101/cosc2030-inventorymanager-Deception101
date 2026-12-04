@@ -141,7 +141,9 @@ void InvTree<T>::remove(T item)
 template <class T>
 void InvTree<T>::deleteNode(T item, TreeNode *&nodePtr)
 {
-   if (item < nodePtr->value)
+   if (nodePtr == nullptr)                               
+      cout << "Item not found; nothing removed.\n";      
+   else if (item < nodePtr->value)                         
       deleteNode(item, nodePtr->left);
    else if (item > nodePtr->value)
       deleteNode(item, nodePtr->right);
