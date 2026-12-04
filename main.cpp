@@ -71,9 +71,22 @@ void runTreeMenu(InvTree<InventoryItem> &tree)
 			}
 			break;
 
-		case 2:
-			
-			cout << "\nRemoving parts is not available yet.\n";
+				case 2:
+			// Remove a part by serial number.
+			cout << "\nYou have chosen to remove an item from the inventory.\n";
+			cout << "Enter the item's serial number to remove: ";
+			cin >> serial;
+			{
+				InventoryItem target(serial, "", 0);
+				if (tree.searchNode(target))
+				{
+					tree.remove(target);
+					cout << "Item with serial number " << serial << " removed.\n";
+				}
+				else
+					cout << "No item with serial number " << serial
+						 << " was found.\n";
+			}
 			break;
 
 		case 3:
