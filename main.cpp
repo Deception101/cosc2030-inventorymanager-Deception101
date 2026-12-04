@@ -92,6 +92,7 @@ int main()
 {
 	InvStack<InventoryItem> stack;	// create stack
 	InvQue<InventoryItem> queue; // create queue
+	InvTree<InventoryItem> tree;
 	InventoryItem item;				// create inventory item object
 
 	int choice;						// Menu choice
@@ -100,14 +101,22 @@ int main()
 	int structure;
 	bool useQueue;
 
-	cout << "Store inventory in a:\n1.  Queue\n2.  Stack\n\nChoice (1 or 2):  ";
+	cout << "Choose a data structure for inventory management:\n";
+	cout << "1. Stack\n2. Tree\n3. Queue\n";
+	cout << "Please make a choice (1, 2, or 3): ";
 	cin >> structure;
-	while (structure < 1 || structure > 2)
+	while (structure < 1 || structure > 3)
 	{
-		cout << "Please enter 1 or 2: ";
+		cout << "Please enter 1, 2, or 3: ";
 		cin >> structure;
 	}
-	useQueue = (structure == 1);
+
+	if (structure == 2)
+	{
+		runTreeMenu(tree);
+		return 0;
+	}
+	useQueue = (structure == 3);               
 	
 	do
 	{

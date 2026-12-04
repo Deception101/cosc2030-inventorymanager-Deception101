@@ -69,8 +69,6 @@ void InvTree<T>::insertNode(T item)
 }
 template <class T>
 void InvTree<T>::destroySubTree(TreeNode *nodePtr)
-template <class T>
-void InvTree<T>::destroySubTree(TreeNode *nodePtr)
 {
    if (nodePtr)
    {
@@ -110,19 +108,15 @@ void InvTree<T>::makeDeletion(TreeNode *&nodePtr)
       tempNodePtr = nodePtr;
       nodePtr = nodePtr->right;
       delete tempNodePtr;
-
+   }
+}
    
 //***************************************************
 // searchNode determines if a value is present in   *
 // the tree. If so, the function returns true.      *
 // Otherwise, it returns false.                     *
 //***************************************************
-template <class T>
-bool InvTree<T>::searchNode(T item)
-{
-   //TODO
-   return false; // update this with the appropriate return value
-}
+
 
 //**********************************************
 // remove calls deleteNode to delete the       *
@@ -156,11 +150,7 @@ void InvTree<T>::deleteNode(T item, TreeNode *&nodePtr)
 // that is to be deleted. The node is removed and the       *
 // branches of the tree below the node are reattached.      *
 //***********************************************************
-template <class T>
-void InvTree<T>::makeDeletion(TreeNode *&nodePtr)
-{
-   //TODO
-}
+
 
 //****************************************************************
 // The displayInOrder member function displays the values        *
@@ -193,3 +183,4 @@ bool InvTree<T>::searchNode(T item)
    }
    return false;                          
 }
+#endif
