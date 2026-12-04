@@ -50,23 +50,23 @@ public:
 template <class T>
 void InvTree<T>::insert(TreeNode *&nodePtr, TreeNode *&newNode)
 {
-   //TODO
+   if (nodePtr == nullptr)
+      nodePtr = newNode;                  // Empty spot found insert here
+   else if (newNode->value < nodePtr->value)
+      insert(nodePtr->left, newNode);     // Smaller values go left
+   else
+      insert(nodePtr->right, newNode);    // Larger or equal values go right
 }
 
-//**********************************************************
-// insertNode creates a new node to hold num as its value, *
-// and passes it to the insert function.                   *
-//**********************************************************
 template <class T>
 void InvTree<T>::insertNode(T item)
 {
-   //TODO
-}
+   TreeNode *newNode = new TreeNode;      // Create a new node
+   newNode->value = item;                 // Store the item in it
+   newNode->left = newNode->right = nullptr;
 
-//***************************************************
-// destroySubTree is called by the destructor. It   *
-// deletes all nodes in the tree.                   *
-//***************************************************
+   insert(root, newNode);                 // Insert it into the tree
+}
 template <class T>
 void InvTree<T>::destroySubTree(TreeNode *nodePtr)
 {
